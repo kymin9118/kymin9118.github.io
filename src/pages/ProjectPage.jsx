@@ -120,6 +120,11 @@ export default function ProjectPage() {
             <div><dt>Role</dt><dd>{p.role.join(', ')}</dd></div>
             <div><dt>Tools</dt><dd className="cover-tools">{p.tools.map((t) => <span key={t}>{t}</span>)}</dd></div>
           </dl>
+          {d.links.length > 0 && (
+          <div className="cover-links">
+            {d.links.map(([label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+          </div>
+    )}
         </div>
         <Link to="/" state={{ scrollTo: 'projects' }} className="cover-back">프로젝트 목록</Link>
         <span className="cover-scroll" aria-hidden="true">Scroll</span>
